@@ -1153,13 +1153,13 @@
     function buildWhatsAppMessage(itemsSubset, headerLabel) {
       const total = itemsSubset.reduce((s, i) => s + getService(i.serviceId).price, 0);
       const lines = [
-        `مرحباً *${headerLabel}*، حجز جديد من *${SALON_CONFIG.name.ar}* ✂️`,
-        `👤 ${bookingState.customerName} | 📞 ${bookingState.customerPhone}`,
-        `📅 ${bookingState.selectedDate} | ⏰ ${bookingState.selectedTime}`,
+        `مرحباً *${headerLabel}*، حجز جديد من *${SALON_CONFIG.name.ar}* `,
+        ` ${bookingState.customerName} |  ${bookingState.customerPhone}`,
+        ` ${bookingState.selectedDate} |  ${bookingState.selectedTime}`,
         ...itemsSubset.map((it, idx) => `${idx + 1}. ${getService(it.serviceId).name[lang]} (${getPersonLabel(it.guestId)}) - ${it.barberId === 'any' ? t('anySpecialist') : getBarber(it.barberId).name}`),
-        `💰 ${formatPrice(total)}`
+        ` ${formatPrice(total)}`
       ];
-      if (bookingState.notes.trim()) lines.push(`📝 ${bookingState.notes.trim()}`);
+      if (bookingState.notes.trim()) lines.push(` ${bookingState.notes.trim()}`);
       return lines.join('\n');
     }
 
