@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jo Men’s Salon | احجز موعدك الآن</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo (Arabic) & Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#d65818',
+              light: '#523828',
+              dark: '#332116',
+              muted: '#6b4b3a'
+            },
+            slatebg: '#f6f4f3'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Inter', sans-serif;
+      --navy: #462d1f;
+      --navy-light: #523728;
+    }
+
+    html[dir="rtl"] body { font-family: var(--font-ar); }
+    html[dir="ltr"] body { font-family: var(--font-en); }
+
+    body {
+      background-color: #f6f4f3;
+      color: #271911;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .hero-gradient {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(96, 69, 53, 0.35) 0%,
+          rgba(89, 60, 44, 0.45) 55%,
+          #E8ECF1 88%,
+          #E8ECF1 98%,
+          #E8ECF1 100%
+        ),
+        url("https://media.discordapp.net/attachments/815522688981401645/1587647563576770620/b252d9c625898260.png?ex=6b35b384&is=6b346204&hm=5d7268b7ca4ca75b1627128933c28b4535999a6e99d46e48ea938669da96e2c8&format=webp&quality=lossless") center / cover no-repeat;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    .wa-pulse { animation: waPulse 2.2s infinite; }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up { animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-in { animation: fadeIn 0.22s ease-out forwards; }
+
+    .bottom-nav-glass {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 -4px 24px rgba(70, 45, 31, 0.08);
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #F3F4F6;
+      position: relative;
+      box-shadow: 0 0 50px rgba(42, 26, 15, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-slate-200/70 antialiased">
+
+  <div class="app-shell pb-24">
+    <!-- FLOATING TOP CONTROLS -->
+    <div class="fixed top-4 z-40 w-full max-w-[480px] pointer-events-none px-4 flex justify-end">
+      <button
+        id="langToggleBtn"
+        onclick="toggleLanguage()"
+        class="pointer-events-auto bg-white/85 hover:bg-white text-slate-900 backdrop-blur-md text-xs font-bold px-4 py-2 rounded-full shadow-md border border-slate-200/70 transition active:scale-95"
+      >
+        English
+      </button>
+    </div>
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero-gradient relative min-h-[92vh] flex flex-col items-center justify-between pt-16 pb-12 px-6 text-white">
+      <div class="mt-8 flex flex-col items-center">
+        <div class="w-28 h-28 flex items-center justify-center">
+          <img
+            src="https://media.discordapp.net/attachments/815522688981401645/1587649417626779769/bgx.png?ex=6b35b53e&is=6b3463be&hm=cef61dc375a2c3e93f4e55005bda0f0ff1050228211f9f72fc85e5f196446c7e&format=webp&quality=lossless"
+            alt="Salon Logo"
+            class="w-24 h-24 object-contain drop-shadow-md"
+          />
+        </div>
+        <h1 id="heroSalonName" class="mt-2 text-2xl font-extrabold tracking-wide text-white/95">Jo Men’s Salon</h1>
+        <p id="heroTagline" class="text-xs text-slate-200/90 mt-1 text-center max-w-[260px]">
+          أناقة عصرية وخدمة متكاملة بإشراف أمهر المختصين
+        </p>
+      </div>
+
+      <div class="w-full max-w-[280px] flex flex-col items-center gap-3.5 my-8">
+        <button
+          onclick="openBookingModal()"
+          class="w-full bg-navy hover:bg-navy-dark text-white font-bold py-4 px-6 rounded-full shadow-lg shadow-slate-900/25 flex items-center justify-center gap-2.5 transition active:scale-[0.98]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/>
+          </svg>
+          <span data-i18n="bookNow">إحجز الآن</span>
+        </button>
+
+        <button
+          onclick="openLoyaltyModal()"
+          class="w-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-semibold py-3.5 px-6 rounded-full border border-white/30 flex items-center justify-center gap-2.5 transition active:scale-[0.98]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5zm6-10.125a1.875 1.875 0 11-3.75 0 1.875 1.875 0 013.75 0zm1.294 6.336a6.721 6.721 0 01-3.17.789 6.721 6.721 0 01-3.168-.789 3.376 3.376 0 016.338 0z"/>
+          </svg>
+          <span data-i18n="loyaltyCard">بطاقة الولاء</span>
+        </button>
+
+        <div class="w-40 h-px bg-white/20 my-2"></div>
+
+        <div class="bg-white/15 backdrop-blur-md border border-white/25 px-4 py-2 rounded-full flex items-center gap-2 text-xs font-medium text-white shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
+          <span id="heroTodayName">الأربعاء</span>
+          <span class="opacity-60">•</span>
+          <span id="heroTodayHours" dir="ltr">12:00pm - 11:00pm</span>
+        </div>
+      </div>
+
+      <a href="#about" aria-label="Scroll down" class="w-6 h-10 rounded-full border-2 border-slate-700/60 flex items-start justify-center p-1.5 opacity-80">
+        <span class="w-1 h-2 bg-slate-700/80 rounded-full animate-bounce"></span>
+      </a>
+    </section>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="px-5 py-12 bg-white">
+      <div class="text-start">
+        <h2 class="text-2xl font-extrabold text-slate-900" data-i18n="aboutTitle">لمحة عن عالمنا</h2>
+        <p class="text-sm text-slate-500 mt-2 leading-relaxed" data-i18n="aboutDesc">
+          من الكلاسيكيات الخالدة إلى العلاجات المتطورة، يتم تقديم كل خدمة بعناية فائقة ومنتجات ممتازة لتجربة استثنائية.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-12 gap-3 mt-6">
+        <div class="col-span-7 h-56 rounded-2xl overflow-hidden shadow-sm cursor-pointer relative group" onclick="openGalleryModal()">
+          <img
+            src="https://media.discordapp.net/attachments/815522688981401645/1587650187227041902/1037B0A1-2460-4D1E-9660-730DB015FB9E.png?ex=6b35b5f5&is=6b346475&hm=59689f958115848d43ce730225ea7eff3a053d360538ed3b41457605813f3a74&format=webp&quality=lossless"
+            onerror="this.src='https://placehold.co/400x500/1F2E46/FFFFFF?text=HD+Salon'"
+            alt="Salon Interior"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          />
+        </div>
+        <div class="col-span-5 flex flex-col gap-3">
+          <div class="h-[106px] rounded-2xl overflow-hidden shadow-sm cursor-pointer" onclick="openGalleryModal()">
+            <img
+              src="https://media.discordapp.net/attachments/815522688981401645/1587650905992466534/70E813F1-0A33-4B2D-9B4B-B4BEF9F5E99C.png?ex=6b35b6a1&is=6b346521&hm=2bacd28adb2f6f8281a5c6c5b77df3452a28e70668148f8d5538b13dcd98df08&format=webp&quality=lossless"
+              onerror="this.src='https://placehold.co/300x200/283952/FFFFFF?text=Haircut'"
+              alt="Haircut Service"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+            />
+          </div>
+          <button onclick="openGalleryModal()" class="h-[106px] rounded-2xl overflow-hidden relative shadow-sm group text-white">
+            <img
+              src="https://media.discordapp.net/attachments/815522688981401645/1587650667059617918/8F29194F-51B5-4D57-BF4A-CEE53E9D77A7.png?ex=6b35b668&is=6b3464e8&hm=b72118c8afade016fa76b1baad6b25efa94503968b1fe8158237f7224f4777be&format=webp&quality=lossless"
+              onerror="this.src='https://placehold.co/300x200/162133/FFFFFF?text=Gallery'"
+              alt="Gallery More"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-black/55 group-hover:bg-black/45 transition flex flex-col items-center justify-center">
+              <span class="text-xl font-extrabold">5+</span>
+              <span class="text-xs font-semibold" data-i18n="viewAll">عرض الكل</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES PREVIEW -->
+    <section id="services" class="py-12 bg-slatebg">
+      <div class="px-5 flex items-end justify-between">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900" data-i18n="servicesTitle">خدماتنا</h2>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="servicesSubtitle">تعرّف على خدماتنا، مقدمة بدقة وعناية</p>
+        </div>
+        <button onclick="openBookingModal()" class="text-xs font-bold text-navy hover:underline" data-i18n="viewAll">عرض الكل</button>
+      </div>
+      <div id="servicesPreviewList" class="mt-5 px-5 flex gap-3.5 overflow-x-auto no-scrollbar pb-2"></div>
+    </section>
+
+    <!-- 4. TEAM SECTION -->
+    <section id="team" class="px-5 py-12 bg-white">
+      <div class="text-start">
+        <h2 class="text-2xl font-extrabold text-slate-900" data-i18n="teamTitle">تعرّف على فريقنا</h2>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="teamSubtitle">نخبة من أمهر المختصين بخبرة عالية</p>
+      </div>
+      <div id="teamGrid" class="mt-7 grid grid-cols-3 gap-y-6 gap-x-3 justify-items-center"></div>
+    </section>
+
+    <!-- 5. LOCATION SECTION -->
+    <section id="location" class="px-5 py-12 bg-slatebg">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900" data-i18n="locationTitle">موقعنا</h2>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="locationSubtitle">تواصل معنا وقم بزيارتنا</p>
+      </div>
+
+      <div class="mt-4 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/70">
+        <h3 id="locSalonName" class="text-lg font-extrabold text-slate-900">Jo Men’s Salon</h3>
+        <div class="mt-3 space-y-2.5 text-sm text-slate-600">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span id="locAddress">شارع مناف، عمّان، الأردن</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <a id="locPhoneLink" href="tel:+962790000000" dir="ltr" class="hover:text-navy font-medium">+962 79 000 0000</a>
+          </div>
+        </div>
+        <a
+          id="directionsBtn"
+          href="https://maps.app.goo.gl/akC57KHRx5cedAxN9"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 w-full bg-navy hover:bg-navy-dark text-white text-sm font-bold py-3 rounded-full flex items-center justify-center gap-2 transition active:scale-[0.98]"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+          </svg>
+          <span data-i18n="getDirections">احصل على الاتجاهات</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-[#1e1612] text-slate-300 px-6 pt-10 pb-8 rounded-t-3xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="footerSalonName" class="text-xl font-extrabold text-white">Jo Men’s Salon</h3>
+          <p class="text-xs text-slate-400 mt-0.5" data-i18n="bookOnlineAnytime">احجز موعدك أونلاين بسهولة</p>
+        </div>
+        <button onclick="openBookingModal()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-bold px-4 py-2.5 rounded-full border border-white/15 transition">
+          <span data-i18n="bookNow">إحجز الآن</span>
+        </button>
+      </div>
+
+      <div class="mt-8 border-t border-white/10 pt-6">
+        <h4 class="text-sm font-bold text-white mb-3" data-i18n="contactUs">تواصل معنا</h4>
+        <div class="space-y-2.5 text-xs text-slate-300">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span id="footerAddress">شارع مناف، عمّان، الأردن</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <span id="footerPhone" dir="ltr">+962 79 000 0000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-white/10 pt-6">
+        <h4 class="text-sm font-bold text-white mb-3" data-i18n="hoursTitle">الأوقات</h4>
+        <div id="footerHoursList" class="space-y-1.5 text-xs"></div>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-white/10 text-center text-[11px] text-slate-500">
+        © <span id="currentYear">2026</span> <span id="copyrightSalonName">Jo Men’s Salon</span> — <span data-i18n="allRights">جميع الحقوق محفوظة</span>
+      </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP -->
+    <a
+      id="floatingWaBtn"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp"
+      class="fixed bottom-24 z-40 p-3.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg wa-pulse transition active:scale-95"
+      style="inset-inline-end: 1rem;"
+    >
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.93 11.93 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.4zM12.06 21.82h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.87 9.87 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.86-9.92 9.86zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/>
+      </svg>
+    </a>
+
+    <!-- BOTTOM NAV -->
+    <nav class="fixed bottom-0 z-40 w-full max-w-[480px] bottom-nav-glass border-t border-slate-200/80 rounded-t-3xl px-6 py-2.5 flex items-center justify-around">
+      <a href="#home" class="flex flex-col items-center gap-1 text-navy font-bold text-[11px] px-4 py-1 rounded-xl">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/>
+          <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/>
+        </svg>
+        <span data-i18n="navHome">الرئيسية</span>
+      </a>
+      <button onclick="openBookingModal()" class="flex flex-col items-center gap-1 text-slate-600 hover:text-navy font-semibold text-[11px] px-4 py-1 rounded-xl transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/>
+        </svg>
+        <span data-i18n="navServices">الخدمات</span>
+      </button>
+      <button onclick="openStoreModal()" class="flex flex-col items-center gap-1 text-slate-600 hover:text-navy font-semibold text-[11px] px-4 py-1 rounded-xl transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z"/>
+        </svg>
+        <span data-i18n="navStore">المتجر</span>
+      </button>
+      <button onclick="openAdminModal()" class="flex flex-col items-center gap-1 text-slate-600 hover:text-navy font-semibold text-[11px] px-4 py-1 rounded-xl transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span data-i18n="navAdmin">الإدارة</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end justify-center">
+    <div class="w-full max-w-[480px] h-[94vh] bg-slatebg rounded-t-3xl flex flex-col overflow-hidden animate-slide-up shadow-2xl">
+      <div class="bg-white px-4 py-3.5 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <button id="bookingBackBtn" onclick="prevBookingStep()" class="hidden w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-700">
+            <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <div>
+            <h3 id="bookingStepTitle" class="text-base font-extrabold text-slate-900">إختر الخدمات</h3>
+            <p id="bookingStepCounter" class="text-[11px] font-medium text-slate-500">الخطوة 1 / 4</p>
+          </div>
+        </div>
+        <button onclick="closeBookingModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="bookingContent" class="flex-1 overflow-y-auto px-4 py-4 pb-28"></div>
+      <div id="bookingBottomBar" class="bg-white border-t border-slate-200 px-4 py-3.5 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <div id="summaryPrice" class="text-base font-extrabold text-slate-900">0.00 د.أ</div>
+          <div id="summaryMeta" class="text-[11px] text-slate-500">0 خدمات • 0 دقيقة</div>
+        </div>
+        <button id="bookingNextBtn" onclick="nextBookingStep()" class="bg-navy hover:bg-navy-dark text-white font-bold text-sm px-8 py-3.5 rounded-full transition">إستمرار</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSIGN GUEST MODAL -->
+  <div id="guestAssignModal" class="fixed inset-0 z-[60] hidden bg-slate-900/50 flex items-end justify-center">
+    <div class="w-full max-w-[480px] bg-white rounded-t-3xl p-5 animate-slide-up shadow-2xl">
+      <div class="flex items-start justify-between">
+        <div>
+          <h4 id="assignServiceName" class="text-lg font-extrabold text-slate-900">حلاقة شعر</h4>
+          <p id="assignServiceMeta" class="text-xs text-slate-500 mt-0.5">25 دقيقة</p>
+          <p id="assignServicePrice" class="text-base font-extrabold text-navy mt-1">4.00 د.أ</p>
+        </div>
+        <button onclick="closeGuestAssignModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="mt-5">
+        <p class="text-xs font-bold text-slate-700 mb-2.5" data-i18n="assignToLabel">إضافة لـ</p>
+        <div id="assignGuestChips" class="flex flex-wrap gap-2"></div>
+        <button onclick="addNewGuestAndSelect()" class="mt-3 text-xs font-bold text-navy border border-dashed border-navy/40 hover:bg-navy/5 px-3.5 py-2 rounded-full inline-flex items-center gap-1.5">
+          <span>+</span><span data-i18n="addGuest">إضافة ضيف</span>
+        </button>
+      </div>
+      <button onclick="confirmGuestAssign()" class="mt-6 w-full bg-navy hover:bg-navy-dark text-white font-bold py-3.5 rounded-full transition" data-i18n="addBtn">إضافة</button>
+    </div>
+  </div>
+
+  <!-- LOYALTY / GALLERY / STORE MODALS -->
+  <div id="loyaltyModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-[380px] bg-white rounded-3xl overflow-hidden shadow-2xl animate-fade-in">
+      <div class="hero-gradient p-6 text-white text-center relative">
+        <button onclick="closeLoyaltyModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+        <h3 class="text-xl font-extrabold" data-i18n="loyaltyCard">بطاقة الولاء</h3>
+        <p class="text-xs text-slate-200 mt-1" data-i18n="loyaltySubtitle">اجمع 6 أختام واحصل على حلاقة مجانية!</p>
+      </div>
+      <div class="p-6">
+        <div id="loyaltyStampsGrid" class="grid grid-cols-3 gap-3 justify-items-center"></div>
+        <p id="loyaltyStatusText" class="text-xs text-slate-600 text-center mt-5 font-medium"></p>
+        <button onclick="closeLoyaltyModal()" class="mt-5 w-full bg-navy text-white font-bold py-3 rounded-full text-sm" data-i18n="close">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="galleryModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-[440px] max-h-[85vh] bg-white rounded-3xl overflow-hidden flex flex-col animate-fade-in">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-extrabold text-slate-900" data-i18n="galleryTitle">معرض الصور</h3>
+        <button onclick="closeGalleryModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto grid grid-cols-2 gap-3" id="galleryGrid"></div>
+    </div>
+  </div>
+
+  <div id="storeModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-end justify-center">
+    <div class="w-full max-w-[480px] max-h-[85vh] bg-white rounded-t-3xl overflow-hidden flex flex-col animate-slide-up">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-slate-900" data-i18n="navStore">المتجر</h3>
+          <p class="text-[11px] text-slate-500" data-i18n="storeSubtitle">منتجات العناية المختارة — اطلب عبر الواتساب</p>
+        </div>
+        <button onclick="closeStoreModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="storeProductsGrid" class="p-4 overflow-y-auto grid grid-cols-2 gap-3 pb-8"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-end justify-center">
+    <div class="w-full max-w-[480px] h-[92vh] bg-slatebg rounded-t-3xl flex flex-col overflow-hidden animate-slide-up shadow-2xl">
+      <div class="bg-white px-4 py-3.5 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900" data-i18n="adminTitle">لوحة الإدارة</h3>
+          <p class="text-[11px] text-slate-500" data-i18n="adminSubtitle">إدارة الحجوزات، الحلاقين، والإعدادات</p>
+        </div>
+        <button onclick="closeAdminModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="adminPinView" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-16 h-16 rounded-full bg-navy/10 text-navy flex items-center justify-center mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+          </svg>
+        </div>
+        <h4 class="text-lg font-extrabold text-slate-900" data-i18n="adminPinTitle">أدخل رمز الدخول</h4>
+        <p class="text-xs text-slate-500 mt-1" data-i18n="adminPinHint">الرمز الافتراضي: 1234</p>
+        <input
+          id="adminPinInput"
+          type="password"
+          inputmode="numeric"
+          maxlength="8"
+          dir="ltr"
+          placeholder="••••"
+          class="mt-5 w-44 text-center text-2xl tracking-[0.5em] font-extrabold px-4 py-3 rounded-2xl bg-white border border-slate-300 focus:outline-none focus:border-navy"
+          onkeydown="if(event.key==='Enter') verifyAdminPin()"
+        />
+        <button onclick="verifyAdminPin()" class="mt-4 w-44 bg-navy hover:bg-navy-dark text-white font-bold py-3 rounded-full transition" data-i18n="adminUnlockBtn">دخول</button>
+      </div>
+
+      <div id="adminMainView" class="hidden flex-1 flex flex-col overflow-hidden">
+        <div class="bg-white px-3 pt-3 pb-2 border-b border-slate-200 flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+          <button id="adminTabBookings" onclick="setAdminTab('bookings')" class="px-3 py-2 rounded-full text-xs font-bold bg-navy text-white shrink-0" data-i18n="adminTabBookings">الحجوزات</button>
+          <button id="adminTabBarbers" onclick="setAdminTab('barbers')" class="px-3 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-700 shrink-0" data-i18n="adminTabBarbers">الحلاقون</button>
+          <button id="adminTabBlock" onclick="setAdminTab('block')" class="px-3 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-700 shrink-0" data-i18n="adminTabBlock">حظر وقت</button>
+          <button id="adminTabSettings" onclick="setAdminTab('settings')" class="px-3 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-700 shrink-0" data-i18n="adminTabSettings">الإعدادات</button>
+        </div>
+        <div id="adminTabContent" class="flex-1 overflow-y-auto p-4 pb-10 space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[80] hidden bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <!-- FIREBASE SYNC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, onSnapshot, addDoc, setDoc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-salon-app';
+    window.dbReady = false;
+    window.fbUser = null;
+    window.fbApi = null;
+
+    async function initFirebaseBackend() {
+      try {
+        if (typeof __firebase_config === 'undefined') return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        window.fbUser = auth.currentUser;
+        if (!window.fbUser) return;
+
+        const barbersCol = collection(db, 'artifacts', appId, 'public', 'data', 'barbers');
+        const bookingsCol = collection(db, 'artifacts', appId, 'public', 'data', 'bookings');
+        window.fbApi = { db, appId, barbersCol, bookingsCol, doc, setDoc, addDoc, deleteDoc, getDocs };
+
+        const existingBarbers = await getDocs(barbersCol);
+        if (existingBarbers.empty && window.SALON_CONFIG_REF) {
+          for (const b of window.SALON_CONFIG_REF.team) {
+            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'barbers', b.id), { ...b, active: b.active !== false });
+          }
+        }
+
+        onSnapshot(barbersCol, (snapshot) => {
+          const list = [];
+          snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+          if (list.length > 0 && window.onBarbersUpdated) window.onBarbersUpdated(list);
+        });
+
+        onSnapshot(bookingsCol, (snapshot) => {
+          const list = [];
+          snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+          if (list.length > 0 && window.onBookingsUpdated) window.onBookingsUpdated(list);
+        });
+
+        window.dbReady = true;
+      } catch (e) {
+        console.error('Firebase init error:', e);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => setTimeout(initFirebaseBackend, 50));
+  </script>
+
+  <!-- APP SCRIPT -->
+  <script>
+    const STORAGE_KEYS = {
+      barbers: 'jo_salon_barbers_v4',
+      bookings: 'jo_salon_bookings_v1',
+      config: 'jo_salon_config_v4',
+      customer: 'jo_salon_customer_v1',
+      stamps: 'hd_salon_stamps'
+    };
+
+    const SALON_CONFIG = {
+      adminPin: '1234',
+      name: { ar: 'Jo Men’s Salon', en: 'Jo Men’s Salon' },
+      tagline: {
+        ar: 'أناقة عصرية وخدمة متكاملة بإشراف أمهر المختصين',
+        en: 'Modern grooming & premium care by expert specialists'
+      },
+      address: { ar: 'شارع مناف، عمّان، الأردن', en: 'Manaf St, Amman, Jordan' },
+      configRev: 2,
+      phoneDisplay: '+962 79 195 8905',
+      adminWhatsApp: '962791958905',
+      mapsUrl: 'https://maps.app.goo.gl/akC57KHRx5cedAxN9',
+      currency: { ar: 'د.أ', en: 'JOD' },
+      slotIntervalMinutes: 15,
+      loyaltyTargetStamps: 6,
+      workingHours: [
+        { dayIndex: 0, ar: 'الأحد', en: 'Sunday', open: '12:00', close: '23:00', label: '12:00pm - 11:00pm' },
+        { dayIndex: 1, ar: 'الإثنين', en: 'Monday', open: '12:00', close: '23:00', label: '12:00pm - 11:00pm' },
+        { dayIndex: 2, ar: 'الثلاثاء', en: 'Tuesday', open: '12:00', close: '23:00', label: '12:00pm - 11:00pm' },
+        { dayIndex: 3, ar: 'الأربعاء', en: 'Wednesday', open: '12:00', close: '23:00', label: '12:00pm - 11:00pm' },
+        { dayIndex: 4, ar: 'الخميس', en: 'Thursday', open: '12:00', close: '23:00', label: '12:00pm - 11:00pm' },
+        { dayIndex: 5, ar: 'الجمعة', en: 'Friday', open: '12:00', close: '23:00', label: '12:00pm - 11:00pm' },
+        { dayIndex: 6, ar: 'السبت', en: 'Saturday', open: '12:00', close: '23:00', label: '12:00pm - 11:00pm' }
+      ],
+      team: [
+        { id: 'Yousef', name: 'Yousef', initials: 'Y', specialty: { ar: 'مؤسس ومصفف شعر', en: 'Founder & Master Barber' }, photo: 'https://instagram.famm10-2.fna.fbcdn.net/v/t51.82787-19/925123257_18120080393204004_3618788447020216629_n.jpg?stp=dst-jpg_s240x240_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=GLlCJDckcSP7HWBAADVx7V3rhDgybmNDAQAB2402400j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=fbr_bzOpe4gQ7kNvwE_tHp_&_nc_oc=AdpSl9wVJMxBGRst5Ljul3uBS5zlGXS_gq7TMfBU2joo6n71_mXEGIRUmZQRxzUk12B_t0wMmyyaalTZRqoMDS-1&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_ht=instagram.famm10-2.fna&_nc_gid=HZinTsalU2Z-J4TucvIWIA&_nc_ss=7a32e&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQYftjOJPZ_wYU-24vUzeev45BqIYJqmxQPgG8ARBNV1yg&oe=6B3A313D', whatsapp: '962791958905', active: true },
+        { id: 'tawfeeq', name: 'Tawfeeq', initials: 'T', specialty: { ar: 'حلاقة شعر وتدريج', en: 'Haircut & Fade Specialist' }, photo: 'https://instagram.famm10-2.fna.fbcdn.net/v/t51.82787-19/783948028_18408312790157645_4634361112003061923_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GPwYui5NicVQQ2ZBAKOo06HgjlBAbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=y4kD1H5a9R0Q7kNvwF_cQzI&_nc_oc=AdqaPqawBVgPl0XZ0KGig1gDLcLk9C8l2A1XSYE1jq7Rbv1VQ3r-bWNaZ1OVfBmsq4l_nrqEC8h6XqyHKtJZJgxi&_nc_zt=24&_nc_ht=instagram.famm10-2.fna&_nc_gid=d1iqbPU3NJk64kaqFDeUZQ&_nc_ss=7b7a8&_nc_ct=FQQlChUKLDwVAhUCAAAA&oh=00_AQa_GIi2o-Lo1tPr3UBzNjMH1XHqmd8eldosMJj4O8ve2Q&oe=6B3A527C', whatsapp: '962775419031', active: true }
+      ],
+      categories: [
+        { id: 'all', ar: 'الكل', en: 'All' },
+        { id: 'hair', ar: 'العناية بالشعر', en: 'Hair Care' },
+        { id: 'beard', ar: 'الذقن', en: 'Beard' },
+        { id: 'skin', ar: 'العناية بالبشرة', en: 'Skin Care' }
+      ],
+      services: [
+        { id: 'haircut', category: 'hair', name: { ar: 'حلاقة شعر', en: 'Haircut' }, duration: 25, price: 4.0, image: 'https://media.discordapp.net/attachments/815522688981401645/1587650187227041902/1037B0A1-2460-4D1E-9660-730DB015FB9E.png?ex=6b35b5f5&is=6b346475&hm=59689f958115848d43ce730225ea7eff3a053d360538ed3b41457605813f3a74&format=webp&quality=lossless' },
+        { id: 'hair_beard', category: 'hair', name: { ar: 'حلاقة شعر + ذقن', en: 'Haircut & Beard' }, duration: 35, price: 5.0, image: 'https://media.discordapp.net/attachments/815522688981401645/1587652292230783197/28B0BA18-6EFB-4268-AF3C-811D75F6889A.png?ex=6b35b7eb&is=6b34666b&hm=9a88c05ded12ef07dcb7f11a290ff1a4f86d38d2464162b9a172c06d07068cd0&format=webp&quality=lossless' },
+        { id: 'beard_trim', category: 'beard', name: { ar: 'حلاقة ذقن', en: 'Beard Trim' }, duration: 10, price: 2.0, image: 'https://media.discordapp.net/attachments/815522688981401645/1587652587568758827/428AC1B7-602D-468B-97A8-650C8494AF70.png?ex=6b35b832&is=6b3466b2&hm=62efdb393d56a77eebb9032e7b595bb123688a2205a0ab929e1e205da5937f2e&format=webp&quality=lossless' },
+        { id: 'kids_cut', category: 'hair', name: { ar: 'حلاقة شعر أطفال', en: 'Kids Haircut' }, duration: 15, price: 3.0, image: '' },
+        { id: 'facial', category: 'skin', name: { ar: 'تنظيف بشرة', en: 'Facial Care' }, duration: 45, price: 15.0, image: '' }
+      ],
+      gallery: [
+        'https://media.discordapp.net/attachments/815522688981401645/1587650187227041902/1037B0A1-2460-4D1E-9660-730DB015FB9E.png?ex=6b35b5f5&is=6b346475&hm=59689f958115848d43ce730225ea7eff3a053d360538ed3b41457605813f3a74&format=webp&quality=lossless',
+        'https://media.discordapp.net/attachments/815522688981401645/1587650905992466534/70E813F1-0A33-4B2D-9B4B-B4BEF9F5E99C.png?ex=6b35b6a1&is=6b346521&hm=2bacd28adb2f6f8281a5c6c5b77df3452a28e70668148f8d5538b13dcd98df08&format=webp&quality=lossless'
+      ],
+      storeProducts: [
+        { id: 'wax', name: { ar: 'واكس شعر مات', en: 'Matte Hair Clay' }, price: 12.0, image: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=400&q=80' },
+        { id: 'beard_oil', name: { ar: 'زيت طبيعي للذقن', en: 'Organic Beard Oil' }, price: 14.0, image: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=400&q=80' }
+      ]
+    };
+
+    const I18N = {
+      ar: {
+        bookNow: 'إحجز الآن', loyaltyCard: 'بطاقة الولاء', loyaltySubtitle: 'اجمع 6 أختام واحصل على حلاقة مجانية!',
+        aboutTitle: 'لمحة عن عالمنا', aboutDesc: 'من الكلاسيكيات الخالدة إلى العلاجات المتطورة، يتم تقديم كل خدمة بعناية فائقة ومنتجات ممتازة لتجربة استثنائية.',
+        viewAll: 'عرض الكل', servicesTitle: 'خدماتنا', servicesSubtitle: 'تعرّف على خدماتنا، مقدمة بدقة وعناية',
+        teamTitle: 'تعرّف على فريقنا', teamSubtitle: 'نخبة من أمهر المختصين بخبرة عالية',
+        locationTitle: 'موقعنا', locationSubtitle: 'تواصل معنا وقم بزيارتنا', getDirections: 'احصل على الاتجاهات',
+        bookOnlineAnytime: 'احجز موعدك أونلاين بسهولة', contactUs: 'تواصل معنا', hoursTitle: 'الأوقات',
+        allRights: 'جميع الحقوق محفوظة', navHome: 'الرئيسية', navServices: 'الخدمات', navStore: 'المتجر',
+        navAdmin: 'الإدارة', storeSubtitle: 'منتجات العناية المختارة — اطلب عبر الواتساب', galleryTitle: 'معرض الصور',
+        close: 'إغلاق', bookedSlotsHiddenNote: 'الأوقات المحجوزة تختفي تلقائياً لمنع تضارب المواعيد.',
+        noSlotsAvailable: 'لا توجد أوقات متاحة في هذا اليوم.', slotTakenToast: 'هذا الوقت تم حجزه للتو.',
+        adminTitle: 'لوحة الإدارة', adminSubtitle: 'إدارة الحجوزات، الحلاقين، والإعدادات', adminPinTitle: 'أدخل رمز الدخول',
+        adminPinHint: 'الرمز الافتراضي: 1234', adminUnlockBtn: 'دخول', adminWrongPin: 'رمز الدخول غير صحيح',
+        adminTabBookings: 'الحجوزات', adminTabBarbers: 'الحلاقون', adminTabBlock: 'حظر وقت', adminTabSettings: 'الإعدادات',
+        cancelBooking: 'إلغاء الحجز', bookingCancelledToast: 'تم إلغاء الحجز وحفظ التعديل',
+        noBookingsYet: 'لا توجد حجوزات حالياً', saveBarberBtn: 'حفظ التعديلات', barberSavedToast: 'تم حفظ بيانات الحلاق',
+        addBarberBtn: 'إضافة حلاق جديد', activeLabel: 'متاح', inactiveLabel: 'غير متاح',
+        blockTimeTitle: 'حظر وقت يدوياً', blockTimeBtn: 'حظر الوقت الآن', blockSavedToast: 'تم حظر الوقت وحفظه', blockedTag: 'محظور يدوياً',
+        saveSettingsBtn: 'حفظ إعدادات الصالون', settingsSavedToast: 'تم حفظ إعدادات الصالون والرمز',
+        resetLocalBtn: 'استعادة الافتراضي', resetDoneToast: 'تمت استعادة الإعدادات الافتراضية',
+        customerPhonePlaceholder: '07XXXXXXXX', notesLabel: 'ملاحظات إضافية (اختياري)', notesPlaceholder: 'مثال: قصة خفيفة من الجوانب...',
+        bookingSummary: 'ملخص الحجز', dateLabel: 'التاريخ', timeLabel: 'الوقت', totalLabel: 'المجموع الكلي',
+        successTitle: 'حجزك جاهز للإرسال!', successDesc: 'اضغط على الزر أدناه لإرسال تفاصيل الحجز مباشرة إلى واتساب الحلاق:',
+        sendToBarber: 'إرسال لواتساب الحلاق', sendToAdmin: 'إرسال لإدارة الصالون', sendFullToAdmin: 'إرسال ملخص كامل لإدارة الصالون',
+        doneBtn: 'إنهاء', selectServiceToast: 'الرجاء اختيار خدمة واحدة على الأقل', selectTimeToast: 'الرجاء اختيار وقت الموعد',
+        fillDetailsToast: 'الرجاء إدخال الاسم ورقم الهاتف', inquireWa: 'اطلب عبر واتساب',
+        stampsProgress: 'لديك {count} من {target} أختام', freeCutReady: 'مبروك! حلاقتك القادمة مجانية',
+        assignToLabel: 'إضافة لـ', addGuest: 'إضافة ضيف', addBtn: 'إضافة'
+      },
+      en: {
+        bookNow: 'Book Now', loyaltyCard: 'Loyalty Card', loyaltySubtitle: 'Collect 6 stamps and get a free haircut!',
+        aboutTitle: 'A Glimpse Into Our World', aboutDesc: 'From timeless classics to modern treatments, every service is delivered with utmost care.',
+        viewAll: 'View All', servicesTitle: 'Our Services', servicesSubtitle: 'Explore our services crafted with precision',
+        teamTitle: 'Meet Our Team', teamSubtitle: 'Experienced specialists dedicated to your look',
+        locationTitle: 'Our Location', locationSubtitle: 'Visit us or get in touch', getDirections: 'Get Directions',
+        bookOnlineAnytime: 'Book your appointment easily online', contactUs: 'Contact Us', hoursTitle: 'Opening Hours',
+        allRights: 'All rights reserved', navHome: 'Home', navServices: 'Services', navStore: 'Store',
+        navAdmin: 'Admin', storeSubtitle: 'Curated grooming essentials — order via WhatsApp', galleryTitle: 'Gallery',
+        close: 'Close', bookedSlotsHiddenNote: 'Booked times are hidden automatically.',
+        noSlotsAvailable: 'No slots available on this day.', slotTakenToast: 'This slot was just booked.',
+        adminTitle: 'Admin Dashboard', adminSubtitle: 'Manage bookings, barbers & settings', adminPinTitle: 'Enter Passcode',
+        adminPinHint: 'Default PIN: 1234', adminUnlockBtn: 'Unlock', adminWrongPin: 'Incorrect passcode',
+        adminTabBookings: 'Bookings', adminTabBarbers: 'Barbers', adminTabBlock: 'Block Time', adminTabSettings: 'Settings',
+        cancelBooking: 'Cancel Booking', bookingCancelledToast: 'Booking cancelled & saved',
+        noBookingsYet: 'No active bookings yet', saveBarberBtn: 'Save Changes', barberSavedToast: 'Barber saved',
+        addBarberBtn: 'Add New Barber', activeLabel: 'Active', inactiveLabel: 'Inactive',
+        blockTimeTitle: 'Manually block a time slot', blockTimeBtn: 'Block Slot Now', blockSavedToast: 'Slot blocked & saved', blockedTag: 'Blocked',
+        saveSettingsBtn: 'Save Salon Settings', settingsSavedToast: 'Salon settings & PIN saved',
+        resetLocalBtn: 'Reset Defaults', resetDoneToast: 'Defaults restored',
+        customerPhonePlaceholder: '07XXXXXXXX', notesLabel: 'Notes (optional)', notesPlaceholder: 'e.g., low fade...',
+        bookingSummary: 'Booking Summary', dateLabel: 'Date', timeLabel: 'Time', totalLabel: 'Total',
+        successTitle: 'Ready to Send!', successDesc: 'Tap below to send your booking details directly to your barber:',
+        sendToBarber: 'Send to Barber WhatsApp', sendToAdmin: 'Send to Salon Admin', sendFullToAdmin: 'Send Full Summary to Admin',
+        doneBtn: 'Done', selectServiceToast: 'Select at least one service', selectTimeToast: 'Select an appointment time',
+        fillDetailsToast: 'Enter your name and phone number', inquireWa: 'Order on WhatsApp',
+        stampsProgress: 'You have {count} of {target} stamps', freeCutReady: 'Congrats! Your next haircut is free',
+        assignToLabel: 'Assign to', addGuest: 'Add Guest', addBtn: 'Add'
+      }
+    };
+
+    const EXTRA_I18N = {
+      ar: { min: 'دقيقة', serviceSingular: 'خدمة', servicesCount: 'خدمات', confirmBtn: 'تأكيد الحجز', continueBtn: 'إستمرار', step1Title: 'إختر الخدمات', step2Title: 'إختر المختص', step3Title: 'إختر وقت الموعد', step4Title: 'بياناتك وتأكيد الحجز', stepLabel: 'الخطوة', anySpecialist: 'المختص غير محدد', sameTime: 'في نفس الوقت', sameTimeDesc: 'يبدأ الجميع معاً', backToBack: 'واحد تلو الآخر', backToBackDesc: 'ترتيب متسلسل', recommended: 'موصى به', customerName: 'الاسم الكامل', customerNamePlaceholder: 'أدخل اسمك', customerPhone: 'رقم الهاتف', you: 'أنت', guest: 'ضيف' },
+      en: { min: 'min', serviceSingular: 'service', servicesCount: 'services', confirmBtn: 'Confirm Booking', continueBtn: 'Continue', step1Title: 'Select Services', step2Title: 'Choose Specialist', step3Title: 'Select Time', step4Title: 'Your Details & Confirm', stepLabel: 'Step', anySpecialist: 'Any Specialist', sameTime: 'At the same time', sameTimeDesc: 'Everyone starts together', backToBack: 'Back to back', backToBackDesc: 'Sequential order', recommended: 'Recommended', customerName: 'Full Name', customerNamePlaceholder: 'Enter your name', customerPhone: 'Phone Number', you: 'You', guest: 'Guest' }
+    };
+
+    window.SALON_CONFIG_REF = SALON_CONFIG;
+    let lang = 'ar';
+    let liveBarbers = [...SALON_CONFIG.team];
+    let liveBookings = [];
+    let adminUnlocked = false;
+    let adminActiveTab = 'bookings';
+    let assignModalState = { serviceId: null, selectedGuestIds: ['you'] };
+
+    let bookingState = {
+      step: 1, activeCategory: 'all', guests: [{ id: 'you', labelIndex: 0 }],
+      items: [], groupMode: 'same', selectedDate: '', selectedTime: '',
+      customerName: '', customerPhone: '', notes: '', submitted: false, preferredBarberId: null
+    };
+
+    function getFileConfigSignature() {
+      return JSON.stringify({
+        pin: SALON_CONFIG.adminPin,
+        name: SALON_CONFIG.name,
+        tagline: SALON_CONFIG.tagline,
+        address: SALON_CONFIG.address,
+        phone: SALON_CONFIG.phoneDisplay,
+        wa: SALON_CONFIG.adminWhatsApp,
+        maps: SALON_CONFIG.mapsUrl,
+        team: SALON_CONFIG.team.map(b => [b.id, b.name, b.photo, b.whatsapp, b.active])
+      });
+    }
+
+    function saveLocalState(markUserOverride = false) {
+      try {
+        const sig = getFileConfigSignature();
+        const prevCfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.config) || '{}');
+        const userOverride = markUserOverride || (prevCfg.fileSig === sig && !!prevCfg.userOverride);
+
+        localStorage.setItem(STORAGE_KEYS.barbers, JSON.stringify(liveBarbers));
+        localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(liveBookings));
+        localStorage.setItem(STORAGE_KEYS.config, JSON.stringify({
+          fileSig: sig,
+          userOverride,
+          adminPin: SALON_CONFIG.adminPin,
+          name: SALON_CONFIG.name,
+          tagline: SALON_CONFIG.tagline,
+          address: SALON_CONFIG.address,
+          phoneDisplay: SALON_CONFIG.phoneDisplay,
+          adminWhatsApp: SALON_CONFIG.adminWhatsApp,
+          mapsUrl: SALON_CONFIG.mapsUrl
+        }));
+      } catch (e) {
+        console.warn('localStorage save error:', e);
+      }
+    }
+
+    function loadLocalState() {
+      try {
+        const currentSig = getFileConfigSignature();
+        const bRaw = localStorage.getItem(STORAGE_KEYS.barbers);
+        const bkRaw = localStorage.getItem(STORAGE_KEYS.bookings);
+        const cfgRaw = localStorage.getItem(STORAGE_KEYS.config);
+        const custRaw = localStorage.getItem(STORAGE_KEYS.customer);
+
+        if (bkRaw) {
+          const parsed = JSON.parse(bkRaw);
+          if (Array.isArray(parsed)) liveBookings = parsed;
+        }
+
+        let fileChanged = true;
+        let userOverride = false;
+        if (cfgRaw) {
+          const cfg = JSON.parse(cfgRaw);
+          fileChanged = cfg.fileSig !== currentSig;
+          userOverride = !fileChanged && !!cfg.userOverride;
+          if (userOverride) {
+            if (cfg.adminPin) SALON_CONFIG.adminPin = cfg.adminPin;
+            if (cfg.name) SALON_CONFIG.name = cfg.name;
+            if (cfg.tagline) SALON_CONFIG.tagline = cfg.tagline;
+            if (cfg.address) SALON_CONFIG.address = cfg.address;
+            if (cfg.phoneDisplay) SALON_CONFIG.phoneDisplay = cfg.phoneDisplay;
+            if (cfg.adminWhatsApp) SALON_CONFIG.adminWhatsApp = cfg.adminWhatsApp;
+            if (cfg.mapsUrl) SALON_CONFIG.mapsUrl = cfg.mapsUrl;
+          }
+        }
+
+        if (bRaw) {
+          const parsed = JSON.parse(bRaw);
+          if (Array.isArray(parsed) && parsed.length) {
+            if (fileChanged) {
+              // File is the source of truth when edited; keep any user-added custom barbers
+              const customBarbers = parsed.filter(lb => !SALON_CONFIG.team.some(d => d.id === lb.id));
+              liveBarbers = [...SALON_CONFIG.team.map(d => ({ ...d })), ...customBarbers];
+            } else {
+              liveBarbers = parsed;
+            }
+          }
+        }
+
+        if (custRaw) {
+          const cust = JSON.parse(custRaw);
+          bookingState.customerName = cust.name || '';
+          bookingState.customerPhone = cust.phone || '';
+        }
+      } catch (e) {
+        console.warn('localStorage load error:', e);
+      }
+    }
+
+    window.onBarbersUpdated = (list) => {
+      liveBarbers = list;
+      saveLocalState();
+      renderLandingSections();
+      if (!document.getElementById('bookingModal').classList.contains('hidden')) renderBookingStep();
+      if (!document.getElementById('adminModal').classList.contains('hidden') && adminUnlocked) renderAdminTabContent();
+    };
+
+    window.onBookingsUpdated = (list) => {
+      liveBookings = list;
+      saveLocalState();
+      if (!document.getElementById('bookingModal').classList.contains('hidden') && bookingState.step === 3 && !bookingState.submitted) renderBookingStep();
+      if (!document.getElementById('adminModal').classList.contains('hidden') && adminUnlocked) renderAdminTabContent();
+    };
+
+    function t(key) { return (I18N[lang] && I18N[lang][key]) || (EXTRA_I18N[lang] && EXTRA_I18N[lang][key]) || key; }
+    function toggleLanguage() { lang = lang === 'ar' ? 'en' : 'ar'; applyLanguage(); }
+    function formatPrice(amount) { return `${Number(amount || 0).toFixed(2)} ${SALON_CONFIG.currency[lang]}`; }
+    function getService(id) { return SALON_CONFIG.services.find(s => s.id === id); }
+    function getBarber(id) { return liveBarbers.find(b => b.id === id) || SALON_CONFIG.team.find(b => b.id === id); }
+    function getActiveBarbers() { return liveBarbers.filter(b => b.active !== false); }
+    function getPersonLabel(id) { return id === 'you' ? t('you') : `${t('guest')} ${String(id).replace('guest_', '')}`; }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function getLoyaltyStamps() { return parseInt(localStorage.getItem(STORAGE_KEYS.stamps) || '0', 10) || 0; }
+    function addLoyaltyStamp() { localStorage.setItem(STORAGE_KEYS.stamps, String(Math.min(getLoyaltyStamps() + 1, SALON_CONFIG.loyaltyTargetStamps))); }
+
+    function slotLabelToMinutes(label) {
+      const m = String(label).trim().toLowerCase().match(/^(\d{1,2}):(\d{2})(am|pm)$/);
+      if (!m) return -1;
+      let h = parseInt(m[1], 10);
+      const mins = parseInt(m[2], 10);
+      if (m[3] === 'pm' && h !== 12) h += 12;
+      if (m[3] === 'am' && h === 12) h = 0;
+      return h * 60 + mins;
+    }
+
+    function isBarberBookedAt(barberId, dateIso, startMin, durationMin) {
+      const endMin = startMin + durationMin;
+      return liveBookings.some(bk => {
+        if (bk.status === 'cancelled' || bk.date !== dateIso || bk.barberId !== barberId) return false;
+        const bkStart = typeof bk.startMinutes === 'number' ? bk.startMinutes : slotLabelToMinutes(bk.time);
+        const bkEnd = typeof bk.endMinutes === 'number' ? bk.endMinutes : (bkStart + (bk.duration || 30));
+        return startMin < bkEnd && endMin > bkStart;
+      });
+    }
+
+    function isSlotAvailableForBooking(dateIso, slotLabel) {
+      const startMin = slotLabelToMinutes(slotLabel);
+      if (startMin < 0) return false;
+      const activeBarbers = getActiveBarbers();
+      if (!activeBarbers.length) return false;
+      const used = new Set();
+      let cursor = startMin;
+      for (const item of bookingState.items) {
+        const dur = (getService(item.serviceId) && getService(item.serviceId).duration) || 30;
+        const checkStart = bookingState.groupMode === 'sequential' ? cursor : startMin;
+        if (item.barberId === 'any') {
+          const free = activeBarbers.find(b => (bookingState.groupMode === 'sequential' || !used.has(b.id)) && !isBarberBookedAt(b.id, dateIso, checkStart, dur));
+          if (!free) return false;
+          used.add(free.id);
+        } else {
+          if (isBarberBookedAt(item.barberId, dateIso, checkStart, dur)) return false;
+          used.add(item.barberId);
+        }
+        cursor += dur;
+      }
+      return true;
+    }
+
+    function applyLanguage() {
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      document.getElementById('langToggleBtn').textContent = lang === 'ar' ? 'English' : 'العربية';
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+
+      document.getElementById('heroSalonName').textContent = SALON_CONFIG.name[lang];
+      document.getElementById('heroTagline').textContent = SALON_CONFIG.tagline[lang];
+      document.getElementById('locSalonName').textContent = SALON_CONFIG.name[lang];
+      document.getElementById('locAddress').textContent = SALON_CONFIG.address[lang];
+      document.getElementById('footerSalonName').textContent = SALON_CONFIG.name[lang];
+      document.getElementById('footerAddress').textContent = SALON_CONFIG.address[lang];
+      document.getElementById('footerPhone').textContent = SALON_CONFIG.phoneDisplay;
+      document.getElementById('copyrightSalonName').textContent = SALON_CONFIG.name[lang];
+
+      document.getElementById('locPhoneLink').href = `tel:${SALON_CONFIG.phoneDisplay.replace(/\s+/g, '')}`;
+      document.getElementById('locPhoneLink').textContent = SALON_CONFIG.phoneDisplay;
+      document.getElementById('directionsBtn').href = SALON_CONFIG.mapsUrl;
+
+      const waMsg = lang === 'ar' ? `مرحباً ${SALON_CONFIG.name.ar}، أود الاستفسار عن الحجوزات.` : `Hello ${SALON_CONFIG.name.en}, booking inquiry.`;
+      document.getElementById('floatingWaBtn').href = `https://wa.me/${SALON_CONFIG.adminWhatsApp}?text=${encodeURIComponent(waMsg)}`;
+
+      const todayObj = SALON_CONFIG.workingHours[new Date().getDay()];
+      document.getElementById('heroTodayName').textContent = todayObj[lang];
+      document.getElementById('heroTodayHours').textContent = todayObj.label;
+
+      renderLandingSections();
+      if (!document.getElementById('bookingModal').classList.contains('hidden')) renderBookingStep();
+    }
+
+    function renderLandingSections() {
+      document.getElementById('servicesPreviewList').innerHTML = SALON_CONFIG.services.map(s => `
+        <button onclick="openBookingModal('${s.category}')" class="relative w-52 h-64 rounded-3xl overflow-hidden shrink-0 shadow-md text-start group">
+          <img src="${s.image}" onerror="this.src='https://placehold.co/320x420/1F2E46/FFFFFF?text=Service'" alt="${s.name[lang]}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent flex flex-col justify-end p-4 text-white">
+            <h3 class="text-base font-extrabold">${s.name[lang]}</h3>
+            <span class="text-xs text-slate-200 mt-1">${formatPrice(s.price)} • ${s.duration} ${t('min')}</span>
+          </div>
+        </button>
+      `).join('');
+
+      document.getElementById('teamGrid').innerHTML = getActiveBarbers().map(b => {
+        const fallback = `<span class=\'text-2xl font-extrabold text-navy\'>${b.initials || b.name[0]}</span>`;
+        const avatarHtml = b.photo
+          ? `<img src="${b.photo}" alt="${b.name}" class="w-full h-full object-cover" onerror="this.outerHTML='${fallback}'" />`
+          : fallback;
+        return `
+        <button onclick="openBookingWithBarber('${b.id}')" class="flex flex-col items-center group">
+          <div class="rounded-full overflow-hidden border-2 border-white shadow-md bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center w-[84px] h-[84px] group-hover:scale-105 transition">
+            ${avatarHtml}
+          </div>
+          <span class="mt-2.5 text-sm font-bold text-slate-900">${b.name}</span>
+          <span class="text-[10px] text-slate-500 text-center leading-tight max-w-[90px]">${(b.specialty && b.specialty[lang]) || ''}</span>
+        </button>
+      `;
+      }).join('');
+
+      const todayIdx = new Date().getDay();
+      document.getElementById('footerHoursList').innerHTML = SALON_CONFIG.workingHours.map(h => `
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-xl ${h.dayIndex === todayIdx ? 'bg-white/10 text-white font-bold' : 'text-slate-400'}">
+          <span>${h[lang]}</span><span dir="ltr">${h.label}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('galleryGrid').innerHTML = SALON_CONFIG.gallery.map(url => `<div class="h-40 rounded-2xl overflow-hidden shadow-sm"><img src="${url}" class="w-full h-full object-cover" alt="Gallery" /></div>`).join('');
+
+      document.getElementById('storeProductsGrid').innerHTML = SALON_CONFIG.storeProducts.map(p => {
+        const msg = lang === 'ar' ? `مرحباً ${SALON_CONFIG.name.ar}، أرغب بطلب: ${p.name.ar} (${formatPrice(p.price)})` : `Hello, order: ${p.name.en}`;
+        return `<div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200/80 flex flex-col"><img src="${p.image}" class="w-full h-32 object-cover" alt="${p.name[lang]}" /><div class="p-3 flex-1 flex flex-col justify-between"><div><h4 class="text-xs font-bold text-slate-900">${p.name[lang]}</h4><p class="text-xs font-extrabold text-navy mt-1">${formatPrice(p.price)}</p></div><a href="https://wa.me/${SALON_CONFIG.adminWhatsApp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" class="mt-2.5 w-full bg-emerald-500 text-white text-[11px] font-bold py-2 rounded-full text-center">${t('inquireWa')}</a></div></div>`;
+      }).join('');
+    }
+
+    function openLoyaltyModal() {
+      const count = getLoyaltyStamps(), target = SALON_CONFIG.loyaltyTargetStamps;
+      document.getElementById('loyaltyStampsGrid').innerHTML = Array.from({ length: target }).map((_, idx) => `<div class="w-16 h-16 rounded-full border-2 flex items-center justify-center ${idx < count ? 'bg-navy border-navy text-white' : 'border-dashed border-slate-300 text-slate-300'}">${idx < count ? '✓' : idx + 1}</div>`).join('');
+      document.getElementById('loyaltyStatusText').textContent = count >= target ? t('freeCutReady') : t('stampsProgress').replace('{count}', count).replace('{target}', target);
+      document.getElementById('loyaltyModal').classList.remove('hidden');
+    }
+    function closeLoyaltyModal() { document.getElementById('loyaltyModal').classList.add('hidden'); }
+    function openGalleryModal() { document.getElementById('galleryModal').classList.remove('hidden'); }
+    function closeGalleryModal() { document.getElementById('galleryModal').classList.add('hidden'); }
+    function openStoreModal() { document.getElementById('storeModal').classList.remove('hidden'); }
+    function closeStoreModal() { document.getElementById('storeModal').classList.add('hidden'); }
+
+    function openBookingModal(category = 'all') {
+      bookingState.activeCategory = category;
+      if (!bookingState.selectedDate) bookingState.selectedDate = getNext7Days()[0].iso;
+      bookingState.submitted = false;
+      document.getElementById('bookingModal').classList.remove('hidden');
+      renderBookingStep();
+    }
+    function openBookingWithBarber(barberId) { bookingState.preferredBarberId = barberId; openBookingModal('all'); }
+    function closeBookingModal() { document.getElementById('bookingModal').classList.add('hidden'); }
+    function prevBookingStep() { if (bookingState.submitted) { bookingState.submitted = false; bookingState.step = 4; } else if (bookingState.step > 1) bookingState.step -= 1; renderBookingStep(); }
+
+    function nextBookingStep() {
+      if (bookingState.step === 1 && !bookingState.items.length) return showToast(t('selectServiceToast'));
+      if (bookingState.step === 3 && !bookingState.selectedTime) return showToast(t('selectTimeToast'));
+      if (bookingState.step < 4) { bookingState.step += 1; renderBookingStep(); } else handleBookingSubmit();
+    }
+
+    function updateSummaryBar() {
+      const price = bookingState.items.reduce((s, i) => s + getService(i.serviceId).price, 0);
+      const dur = bookingState.items.reduce((s, i) => s + getService(i.serviceId).duration, 0);
+      document.getElementById('summaryPrice').textContent = formatPrice(price);
+      document.getElementById('summaryMeta').textContent = `${bookingState.items.length} ${bookingState.items.length === 1 ? t('serviceSingular') : t('servicesCount')} • ${dur} ${t('min')}`;
+      document.getElementById('bookingNextBtn').textContent = bookingState.step === 4 ? t('confirmBtn') : t('continueBtn');
+      document.getElementById('bookingBottomBar').classList.toggle('hidden', bookingState.submitted);
+    }
+
+    function renderBookingStep() {
+      const titles = { 1: t('step1Title'), 2: t('step2Title'), 3: t('step3Title'), 4: t('step4Title') };
+      document.getElementById('bookingStepTitle').textContent = bookingState.submitted ? t('successTitle') : titles[bookingState.step];
+      document.getElementById('bookingStepCounter').textContent = bookingState.submitted ? '✓' : `${t('stepLabel')} ${bookingState.step} / 4`;
+      document.getElementById('bookingBackBtn').classList.toggle('hidden', bookingState.step === 1 && !bookingState.submitted);
+      const c = document.getElementById('bookingContent');
+      if (bookingState.submitted) renderConfirmationScreen(c);
+      else if (bookingState.step === 1) renderStep1(c);
+      else if (bookingState.step === 2) renderStep2(c);
+      else if (bookingState.step === 3) renderStep3(c);
+      else renderStep4(c);
+      updateSummaryBar();
+    }
+
+    function renderStep1(c) {
+      const list = bookingState.activeCategory === 'all' ? SALON_CONFIG.services : SALON_CONFIG.services.filter(s => s.category === bookingState.activeCategory);
+      c.innerHTML = `
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3">${SALON_CONFIG.categories.map(cat => `<button onclick="bookingState.activeCategory='${cat.id}';renderBookingStep();" class="px-4 py-2 rounded-full text-xs font-bold shrink-0 ${bookingState.activeCategory === cat.id ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 border border-slate-200'}">${cat[lang]}</button>`).join('')}</div>
+        <div class="space-y-3 mt-1">${list.map(s => {
+          const count = bookingState.items.filter(i => i.serviceId === s.id).length;
+          return `<div class="bg-white rounded-2xl p-4 border ${count ? 'border-navy' : 'border-slate-200/80'} flex items-center justify-between gap-3"><div><h4 class="text-sm font-extrabold text-slate-900">${s.name[lang]}</h4><p class="text-xs text-slate-500">${s.duration} ${t('min')}</p><p class="text-sm font-bold text-navy mt-1">${formatPrice(s.price)}</p></div><button onclick="openGuestAssignModal('${s.id}')" class="w-10 h-10 rounded-full ${count ? 'bg-navy text-white' : 'bg-slate-100 text-slate-700'} flex items-center justify-center font-bold">${count || '+'}</button></div>`;
+        }).join('')}</div>
+      `;
+    }
+
+    function openGuestAssignModal(serviceId) {
+      const srv = getService(serviceId);
+      assignModalState = { serviceId, selectedGuestIds: ['you'] };
+      document.getElementById('assignServiceName').textContent = srv.name[lang];
+      document.getElementById('assignServiceMeta').textContent = `${srv.duration} ${t('min')}`;
+      document.getElementById('assignServicePrice').textContent = formatPrice(srv.price);
+      renderAssignGuestChips();
+      document.getElementById('guestAssignModal').classList.remove('hidden');
+    }
+    function closeGuestAssignModal() { document.getElementById('guestAssignModal').classList.add('hidden'); }
+    function renderAssignGuestChips() {
+      document.getElementById('assignGuestChips').innerHTML = bookingState.guests.map(g => `<button onclick="toggleAssignGuest('${g.id}')" class="px-3.5 py-2 rounded-full text-xs font-bold border ${assignModalState.selectedGuestIds.includes(g.id) ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}">${getPersonLabel(g.id)}</button>`).join('');
+    }
+    function toggleAssignGuest(id) {
+      if (assignModalState.selectedGuestIds.includes(id)) { if (assignModalState.selectedGuestIds.length > 1) assignModalState.selectedGuestIds = assignModalState.selectedGuestIds.filter(x => x !== id); }
+      else assignModalState.selectedGuestIds.push(id);
+      renderAssignGuestChips();
+    }
+    function addNewGuestAndSelect() {
+      const id = `guest_${bookingState.guests.length}`;
+      bookingState.guests.push({ id }); assignModalState.selectedGuestIds.push(id); renderAssignGuestChips();
+    }
+    function confirmGuestAssign() {
+      const barberId = bookingState.preferredBarberId || 'any';
+      assignModalState.selectedGuestIds.forEach(guestId => bookingState.items.push({ uid: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, serviceId: assignModalState.serviceId, guestId, barberId }));
+      closeGuestAssignModal(); renderBookingStep();
+    }
+
+    function renderStep2(c) {
+      const guestIds = [...new Set(bookingState.items.map(i => i.guestId))];
+      c.innerHTML = `<div class="space-y-4">${guestIds.map(gId => `<div class="bg-white rounded-2xl p-4 border border-slate-200/80"><div class="text-sm font-extrabold text-slate-900 mb-3">${getPersonLabel(gId)}</div>${bookingState.items.filter(i => i.guestId === gId).map(item => `<div class="mb-3 last:mb-0"><p class="text-xs font-bold text-slate-700 mb-2">${getService(item.serviceId).name[lang]}</p><div class="flex gap-2 overflow-x-auto no-scrollbar"><button onclick="setItemBarber('${item.uid}','any')" class="px-3 py-1.5 rounded-full border text-xs font-bold shrink-0 ${item.barberId === 'any' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">${t('anySpecialist')}</button>${getActiveBarbers().map(b => `<button onclick="setItemBarber('${item.uid}','${b.id}')" class="px-3 py-1.5 rounded-full border text-xs font-bold shrink-0 ${item.barberId === b.id ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">${b.name}</button>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>`;
+    }
+    function setItemBarber(uid, barberId) { const item = bookingState.items.find(i => i.uid === uid); if (item) item.barberId = barberId; renderBookingStep(); }
+
+    function getNext7Days() {
+      const days = [], ar = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'], en = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      for (let i = 0; i < 15; i++) {
+        const d = new Date(); d.setDate(d.getDate() + i);
+        const iso = d.toISOString().split('T')[0];
+        days.push({ iso, label: `${lang === 'ar' ? ar[d.getDay()] : en[d.getDay()]} ${iso.slice(5)}`, dayIndex: d.getDay() });
+      }
+      return days;
+    }
+
+    function generateTimeSlots(dayIndex) {
+      const h = SALON_CONFIG.workingHours[dayIndex];
+      const [oH, oM] = h.open.split(':').map(Number), [cH, cM] = h.close.split(':').map(Number);
+      const slots = [];
+      for (let m = oH * 60 + oM; m <= cH * 60 + cM - 15; m += SALON_CONFIG.slotIntervalMinutes) {
+        const h24 = Math.floor(m / 60), mins = m % 60;
+        slots.push(`${h24 % 12 === 0 ? 12 : h24 % 12}:${String(mins).padStart(2, '0')}${h24 >= 12 ? 'pm' : 'am'}`);
+      }
+      return slots;
+    }
+
+    function renderStep3(c) {
+      const days = getNext7Days();
+      const day = days.find(d => d.iso === bookingState.selectedDate) || days[0];
+      const slots = generateTimeSlots(day.dayIndex).filter(s => isSlotAvailableForBooking(day.iso, s));
+      if (bookingState.selectedTime && !slots.includes(bookingState.selectedTime)) bookingState.selectedTime = '';
+      c.innerHTML = `
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-3">${days.map(d => `<button onclick="bookingState.selectedDate='${d.iso}';renderBookingStep();" class="px-4 py-2.5 rounded-full text-xs font-bold shrink-0 border ${d.iso === day.iso ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200'}">${d.label}</button>`).join('')}</div>
+        <p class="text-[11px] text-slate-500 mt-1">${t('bookedSlotsHiddenNote')}</p>
+        ${slots.length ? `<div class="mt-3 grid grid-cols-3 gap-2.5" dir="ltr">${slots.map(s => `<button onclick="bookingState.selectedTime='${s}';renderBookingStep();" class="py-3 rounded-2xl text-xs font-bold border ${bookingState.selectedTime === s ? 'bg-navy text-white border-navy' : 'bg-white text-slate-700 border-slate-200'}">${s}</button>`).join('')}</div>` : `<div class="mt-4 bg-white rounded-2xl p-6 text-center text-xs text-slate-500">${t('noSlotsAvailable')}</div>`}
+      `;
+    }
+
+    function renderStep4(c) {
+      const total = bookingState.items.reduce((s, i) => s + getService(i.serviceId).price, 0);
+      c.innerHTML = `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 space-y-3">
+          <div><label class="block text-xs font-bold text-slate-700 mb-1">${t('customerName')} *</label><input type="text" value="${bookingState.customerName}" oninput="bookingState.customerName=this.value" placeholder="${t('customerNamePlaceholder')}" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm" /></div>
+          <div><label class="block text-xs font-bold text-slate-700 mb-1">${t('customerPhone')} *</label><input type="tel" dir="ltr" value="${bookingState.customerPhone}" oninput="bookingState.customerPhone=this.value" placeholder="${t('customerPhonePlaceholder')}" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm" /></div>
+          <div><label class="block text-xs font-bold text-slate-700 mb-1">${t('notesLabel')}</label><textarea rows="2" oninput="bookingState.notes=this.value" placeholder="${t('notesPlaceholder')}" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm resize-none">${bookingState.notes}</textarea></div>
+        </div>
+        <div class="mt-4 bg-white rounded-2xl p-4 border border-slate-200/80 text-xs space-y-2">
+          <div class="flex justify-between"><span>${t('dateLabel')}:</span><b dir="ltr">${bookingState.selectedDate}</b></div>
+          <div class="flex justify-between"><span>${t('timeLabel')}:</span><b dir="ltr">${bookingState.selectedTime}</b></div>
+          <div class="flex justify-between pt-2 border-t border-slate-100 text-sm"><span>${t('totalLabel')}:</span><b class="text-navy">${formatPrice(total)}</b></div>
+        </div>
+      `;
+    }
+
+    async function handleBookingSubmit() {
+      if (!bookingState.customerName.trim() || !bookingState.customerPhone.trim()) return showToast(t('fillDetailsToast'));
+      if (!isSlotAvailableForBooking(bookingState.selectedDate, bookingState.selectedTime)) {
+        showToast(t('slotTakenToast'));
+        bookingState.selectedTime = ''; bookingState.step = 3; renderBookingStep(); return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.customer, JSON.stringify({ name: bookingState.customerName.trim(), phone: bookingState.customerPhone.trim() }));
+
+      const startMin = slotLabelToMinutes(bookingState.selectedTime);
+      const activeBarbers = getActiveBarbers();
+      const newRecords = [];
+      let cursor = startMin;
+      const used = new Set();
+
+      for (const item of bookingState.items) {
+        const srv = getService(item.serviceId);
+        let barberId = item.barberId;
+        if (barberId === 'any') {
+          const free = activeBarbers.find(b => (bookingState.groupMode === 'sequential' || !used.has(b.id)) && !isBarberBookedAt(b.id, bookingState.selectedDate, cursor, srv.duration));
+          barberId = free ? free.id : (activeBarbers[0]?.id || 'any');
+        }
+        used.add(barberId);
+        newRecords.push({
+          customerName: bookingState.customerName.trim(), customerPhone: bookingState.customerPhone.trim(), notes: bookingState.notes.trim(),
+          date: bookingState.selectedDate, time: bookingState.selectedTime, startMinutes: cursor, endMinutes: cursor + srv.duration,
+          duration: srv.duration, price: srv.price, serviceId: srv.id, serviceNameAr: srv.name.ar, serviceNameEn: srv.name.en,
+          guestLabel: getPersonLabel(item.guestId), barberId, status: 'confirmed', createdAt: new Date().toISOString()
+        });
+        if (bookingState.groupMode === 'sequential') cursor += srv.duration;
+      }
+
+      if (window.dbReady && window.fbApi) {
+        for (const rec of newRecords) await window.fbApi.addDoc(window.fbApi.bookingsCol, rec);
+      } else {
+        newRecords.forEach(rec => liveBookings.push({ id: `local_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, ...rec }));
+        saveLocalState();
+      }
+
+      addLoyaltyStamp();
+      bookingState.submitted = true;
+      renderBookingStep();
+    }
+
+    function buildWhatsAppMessage(itemsSubset, headerLabel) {
+      const total = itemsSubset.reduce((s, i) => s + getService(i.serviceId).price, 0);
+      const lines = [
+        `مرحباً *${headerLabel}*، حجز جديد من *${SALON_CONFIG.name.ar}* ✂️`,
+        `👤 ${bookingState.customerName} | 📞 ${bookingState.customerPhone}`,
+        `📅 ${bookingState.selectedDate} | ⏰ ${bookingState.selectedTime}`,
+        ...itemsSubset.map((it, idx) => `${idx + 1}. ${getService(it.serviceId).name[lang]} (${getPersonLabel(it.guestId)}) - ${it.barberId === 'any' ? t('anySpecialist') : getBarber(it.barberId).name}`),
+        `💰 ${formatPrice(total)}`
+      ];
+      if (bookingState.notes.trim()) lines.push(`📝 ${bookingState.notes.trim()}`);
+      return lines.join('\n');
+    }
+
+    function renderConfirmationScreen(c) {
+      const barberIds = [...new Set(bookingState.items.map(i => i.barberId))];
+      const specificBarbers = barberIds.filter(id => id !== 'any');
+      let buttonsHtml = '';
+
+      if (specificBarbers.length > 0) {
+        buttonsHtml = specificBarbers.map(id => {
+          const b = getBarber(id);
+          const subset = bookingState.items.filter(i => i.barberId === id);
+          const waNumber = (b && b.whatsapp) ? b.whatsapp.replace(/\D/g, '') : SALON_CONFIG.adminWhatsApp;
+          const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(buildWhatsAppMessage(subset, b ? b.name : SALON_CONFIG.name[lang]))}`;
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-full block">${t('sendToBarber')} (${b ? b.name : id})</a>`;
+        }).join('');
+      } else {
+        const url = `https://wa.me/${SALON_CONFIG.adminWhatsApp}?text=${encodeURIComponent(buildWhatsAppMessage(bookingState.items, SALON_CONFIG.name[lang]))}`;
+        buttonsHtml = `<a href="${url}" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 rounded-full block">${t('sendToAdmin')}</a>`;
+      }
+
+      c.innerHTML = `
+        <div class="bg-white rounded-3xl p-6 text-center border border-slate-200 mt-4">
+          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-extrabold text-slate-900">${t('successTitle')}</h3>
+          <p class="text-xs text-slate-500 mt-2">${t('successDesc')}</p>
+          <div class="mt-6 space-y-3">
+            ${buttonsHtml}
+            <button onclick="resetAndCloseBooking()" class="w-full py-3 rounded-full text-sm font-bold text-slate-600 hover:bg-slate-100">${t('doneBtn')}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetAndCloseBooking() {
+      const savedCustomer = JSON.parse(localStorage.getItem(STORAGE_KEYS.customer) || '{}');
+      bookingState = { step: 1, activeCategory: 'all', guests: [{ id: 'you' }], items: [], groupMode: 'same', selectedDate: getNext7Days()[0].iso, selectedTime: '', customerName: savedCustomer.name || '', customerPhone: savedCustomer.phone || '', notes: '', submitted: false, preferredBarberId: null };
+      closeBookingModal();
+    }
+
+    // ADMIN
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+      if (adminUnlocked) { document.getElementById('adminPinView').classList.add('hidden'); document.getElementById('adminMainView').classList.remove('hidden'); renderAdminTabContent(); }
+      else { document.getElementById('adminPinView').classList.remove('hidden'); document.getElementById('adminMainView').classList.add('hidden'); document.getElementById('adminPinInput').value = ''; }
+    }
+    function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
+    function verifyAdminPin() {
+      if (document.getElementById('adminPinInput').value.trim() === SALON_CONFIG.adminPin) {
+        adminUnlocked = true; document.getElementById('adminPinView').classList.add('hidden'); document.getElementById('adminMainView').classList.remove('hidden'); renderAdminTabContent();
+      } else showToast(t('adminWrongPin'));
+    }
+    function setAdminTab(tab) {
+      adminActiveTab = tab;
+      ['bookings', 'barbers', 'block', 'settings'].forEach(k => {
+        const btn = document.getElementById('adminTab' + k.charAt(0).toUpperCase() + k.slice(1));
+        if (btn) btn.className = k === tab ? 'px-3 py-2 rounded-full text-xs font-bold bg-navy text-white shrink-0' : 'px-3 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-700 shrink-0';
+      });
+      renderAdminTabContent();
+    }
+
+    function renderAdminTabContent() {
+      const el = document.getElementById('adminTabContent');
+      if (adminActiveTab === 'bookings') {
+        const active = liveBookings.filter(b => b.status !== 'cancelled').sort((a, b) => (a.date + String(a.startMinutes).padStart(4, '0')).localeCompare(b.date + String(b.startMinutes).padStart(4, '0')));
+        el.innerHTML = active.length ? active.map(bk => {
+          const barber = getBarber(bk.barberId);
+          return `<div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2"><div class="flex justify-between"><b>${bk.customerName}</b><span class="text-xs font-bold text-navy" dir="ltr">${bk.date} • ${bk.time}</span></div><div class="text-xs text-slate-600">${bk.isBlocked ? t('blockedTag') : (lang === 'ar' ? bk.serviceNameAr : bk.serviceNameEn)} • <b>${barber ? barber.name : bk.barberId}</b></div><button onclick="adminCancelBooking('${bk.id}')" class="w-full py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold">${t('cancelBooking')}</button></div>`;
+        }).join('') : `<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-500">${t('noBookingsYet')}</div>`;
+      } else if (adminActiveTab === 'barbers') {
+        el.innerHTML = `
+          ${liveBarbers.map(b => `
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <input id="adminBarberName_${b.id}" type="text" value="${b.name}" class="font-bold text-sm text-slate-900 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 w-36" />
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold"><input id="adminBarberActive_${b.id}" type="checkbox" ${b.active !== false ? 'checked' : ''} class="accent-navy w-4 h-4" /><span>${b.active !== false ? t('activeLabel') : t('inactiveLabel')}</span></label>
+              </div>
+              <input id="adminBarberSpec_${b.id}" type="text" value="${(b.specialty && b.specialty[lang]) || ''}" placeholder="التخصص" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+              <input id="adminBarberWa_${b.id}" type="tel" dir="ltr" value="${b.whatsapp || ''}" placeholder="9627XXXXXXXX" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" />
+              <div class="flex gap-2">
+                <button onclick="adminSaveBarber('${b.id}')" class="flex-1 py-2.5 rounded-xl bg-navy text-white text-xs font-bold">${t('saveBarberBtn')}</button>
+                <button onclick="adminDeleteBarber('${b.id}')" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">حذف</button>
+              </div>
+            </div>
+          `).join('')}
+          <div class="bg-white rounded-2xl p-4 border border-dashed border-slate-300 space-y-2">
+            <input id="newBarberName" type="text" placeholder="اسم الحلاق الجديد" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+            <input id="newBarberWa" type="tel" dir="ltr" placeholder="واتساب (9627XXXXXXXX)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" />
+            <button onclick="adminAddBarber()" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">${t('addBarberBtn')}</button>
+          </div>
+        `;
+      } else if (adminActiveTab === 'block') {
+        const days = getNext7Days();
+        el.innerHTML = `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+            <h4 class="text-sm font-extrabold text-slate-900">${t('blockTimeTitle')}</h4>
+            <select id="blockBarberId" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">${liveBarbers.map(b => `<option value="${b.id}">${b.name}</option>`).join('')}</select>
+            <select id="blockDate" onchange="refreshBlockSlots()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" dir="ltr">${days.map(d => `<option value="${d.iso}" data-day="${d.dayIndex}">${d.label}</option>`).join('')}</select>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="blockTime" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" dir="ltr"></select>
+              <select id="blockDuration" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold"><option value="15">15</option><option value="30" selected>30</option><option value="45">45</option><option value="60">60</option></select>
+            </div>
+            <button onclick="adminBlockSlot()" class="w-full py-3 rounded-xl bg-amber-500 text-white text-xs font-bold">${t('blockTimeBtn')}</button>
+          </div>
+        `;
+        refreshBlockSlots();
+      } else {
+        el.innerHTML = `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">اسم الصالون</label><input id="cfgNameAr" type="text" value="${SALON_CONFIG.name.ar}" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" /></div>
+            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">العنوان</label><input id="cfgAddressAr" type="text" value="${SALON_CONFIG.address.ar}" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" /></div>
+            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">رقم الهاتف الظاهر</label><input id="cfgPhone" type="text" dir="ltr" value="${SALON_CONFIG.phoneDisplay}" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" /></div>
+            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">واتساب الإدارة (للحجوزات غير المحددة)</label><input id="cfgWa" type="tel" dir="ltr" value="${SALON_CONFIG.adminWhatsApp}" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" /></div>
+            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">رابط الخريطة</label><input id="cfgMaps" type="url" dir="ltr" value="${SALON_CONFIG.mapsUrl}" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs" /></div>
+            <div><label class="block text-[11px] font-bold text-slate-500 mb-1">رمز دخول الإدارة (PIN)</label><input id="cfgPin" type="text" dir="ltr" value="${SALON_CONFIG.adminPin}" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold" /></div>
+            <button onclick="adminSaveSettings()" class="w-full py-3 rounded-xl bg-navy text-white text-xs font-bold">${t('saveSettingsBtn')}</button>
+            <button onclick="adminResetDefaults()" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">${t('resetLocalBtn')}</button>
+          </div>
+        `;
+      }
+    }
+
+    function refreshBlockSlots() {
+      const sel = document.getElementById('blockDate');
+      const timeSel = document.getElementById('blockTime');
+      if (!sel || !timeSel) return;
+      const dayIdx = parseInt(sel.selectedOptions[0]?.dataset.day || '0', 10);
+      timeSel.innerHTML = generateTimeSlots(dayIdx).map(s => `<option value="${s}">${s}</option>`).join('');
+    }
+
+    async function adminCancelBooking(id) {
+      if (window.dbReady && window.fbApi) await window.fbApi.deleteDoc(window.fbApi.doc(window.fbApi.db, 'artifacts', window.fbApi.appId, 'public', 'data', 'bookings', id));
+      liveBookings = liveBookings.filter(b => b.id !== id);
+      saveLocalState();
+      showToast(t('bookingCancelledToast'));
+      renderAdminTabContent();
+    }
+
+    async function adminSaveBarber(id) {
+      const existing = liveBarbers.find(b => b.id === id);
+      if (!existing) return;
+      const name = document.getElementById(`adminBarberName_${id}`).value.trim() || existing.name;
+      const spec = document.getElementById(`adminBarberSpec_${id}`).value.trim();
+      const whatsapp = document.getElementById(`adminBarberWa_${id}`).value.trim().replace(/\D/g, '');
+      const active = document.getElementById(`adminBarberActive_${id}`).checked;
+      const updated = { ...existing, name, initials: name[0]?.toUpperCase() || existing.initials, specialty: { ...(existing.specialty || {}), [lang]: spec || (existing.specialty && existing.specialty[lang]) || '' }, whatsapp, active };
+      if (window.dbReady && window.fbApi) await window.fbApi.setDoc(window.fbApi.doc(window.fbApi.db, 'artifacts', window.fbApi.appId, 'public', 'data', 'barbers', id), updated);
+      liveBarbers = liveBarbers.map(b => b.id === id ? updated : b);
+      saveLocalState();
+      renderLandingSections();
+      showToast(t('barberSavedToast'));
+    }
+
+    async function adminDeleteBarber(id) {
+      if (liveBarbers.length <= 1) return showToast('يجب بقاء حلاق واحد على الأقل');
+      if (window.dbReady && window.fbApi) {
+        try {
+          await window.fbApi.deleteDoc(window.fbApi.doc(window.fbApi.db, 'artifacts', window.fbApi.appId, 'public', 'data', 'barbers', id));
+        } catch (e) {}
+      }
+      liveBarbers = liveBarbers.filter(b => b.id !== id);
+      saveLocalState(true);
+      renderLandingSections();
+      renderAdminTabContent();
+      showToast('تم حذف خانة الحلاق');
+    }
+
+    async function adminAddBarber() {
+      const name = document.getElementById('newBarberName').value.trim();
+      const whatsapp = document.getElementById('newBarberWa').value.trim().replace(/\D/g, '');
+      if (!name) return;
+      const id = `barber_${Date.now()}`;
+      const rec = { id, name, initials: name[0].toUpperCase(), specialty: { ar: 'مختص حلاقة', en: 'Barber' }, photo: '', whatsapp, active: true };
+      if (window.dbReady && window.fbApi) await window.fbApi.setDoc(window.fbApi.doc(window.fbApi.db, 'artifacts', window.fbApi.appId, 'public', 'data', 'barbers', id), rec);
+      liveBarbers.push(rec);
+      saveLocalState();
+      renderLandingSections();
+      renderAdminTabContent();
+      showToast(t('barberSavedToast'));
+    }
+
+    async function adminBlockSlot() {
+      const barberId = document.getElementById('blockBarberId').value;
+      const date = document.getElementById('blockDate').value;
+      const time = document.getElementById('blockTime').value;
+      const duration = parseInt(document.getElementById('blockDuration').value, 10) || 30;
+      const startMinutes = slotLabelToMinutes(time);
+      const rec = { customerName: t('blockedTag'), customerPhone: '', notes: 'Manual block', date, time, startMinutes, endMinutes: startMinutes + duration, duration, price: 0, serviceId: 'block', serviceNameAr: 'محظور يدوياً', serviceNameEn: 'Blocked', guestLabel: '-', barberId, isBlocked: true, status: 'confirmed', createdAt: new Date().toISOString() };
+      if (window.dbReady && window.fbApi) await window.fbApi.addDoc(window.fbApi.bookingsCol, rec);
+      liveBookings.push({ id: `local_${Date.now()}`, ...rec });
+      saveLocalState();
+      showToast(t('blockSavedToast'));
+      setAdminTab('bookings');
+    }
+
+    function adminSaveSettings() {
+      SALON_CONFIG.name.ar = document.getElementById('cfgNameAr').value.trim() || SALON_CONFIG.name.ar;
+      SALON_CONFIG.address.ar = document.getElementById('cfgAddressAr').value.trim() || SALON_CONFIG.address.ar;
+      SALON_CONFIG.phoneDisplay = document.getElementById('cfgPhone').value.trim() || SALON_CONFIG.phoneDisplay;
+      SALON_CONFIG.adminWhatsApp = document.getElementById('cfgWa').value.trim().replace(/\D/g, '') || SALON_CONFIG.adminWhatsApp;
+      SALON_CONFIG.mapsUrl = document.getElementById('cfgMaps').value.trim() || SALON_CONFIG.mapsUrl;
+      SALON_CONFIG.adminPin = document.getElementById('cfgPin').value.trim() || SALON_CONFIG.adminPin;
+      saveLocalState(true);
+      applyLanguage();
+      showToast(t('settingsSavedToast'));
+    }
+
+    function adminResetDefaults() {
+      ['jo_salon_barbers_v1', 'jo_salon_bookings_v1', 'jo_salon_config_v1', ...Object.values(STORAGE_KEYS)].forEach(k => localStorage.removeItem(k));
+      location.reload();
+    }
+
+    function initApp() {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      loadLocalState();
+      bookingState.selectedDate = getNext7Days()[0].iso;
+      applyLanguage();
+      saveLocalState();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
